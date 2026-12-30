@@ -3,8 +3,8 @@ github.com/bufbuild/protocompile v0.14.1/go.mod h1:ppVdAIhbr2H8asPk6k4pY7t9zB1OU
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/dihedron/sidera v0.24.1-0.20261230144424-ae06009ca989 h1:1QQK3yqdSryqTHQC8Y5LoYcInCQfiOz4HNZaYiOrddk=
-github.com/dihedron/sidera v0.24.1-0.20261230144424-ae06009ca989/go.mod h1:+spFR56bXrJYX4fiqCuRlImYnhVQqV9N9hHaso7xxOM=
+github.com/dihedron/sidera v0.25.0 h1:bqPnrz6XLb4Yd4uXvJFWlpQDZs+hSG/UZmSxCKlCq+w=
+github.com/dihedron/sidera v0.25.0/go.mod h1:+spFR56bXrJYX4fiqCuRlImYnhVQqV9N9hHaso7xxOM=
 github.com/fatih/color v1.13.0/go.mod h1:kLAiJbzzSOZDVNGyDpeOxJ47H46qBXwg5ILebYFFOfk=
 github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
 github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=

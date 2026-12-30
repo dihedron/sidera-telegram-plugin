@@ -3,7 +3,7 @@ module github.com/dihedron/sidera-telegram-plugin
 go 1.27.5
 
 require (
-	github.com/dihedron/sidera v0.24.1-0.20261230144424-ae06009ca989
+	github.com/dihedron/sidera v0.25.0
 	github.com/jessevdk/go-flags v1.6.1
 	github.com/joho/godotenv v1.5.1
 )
