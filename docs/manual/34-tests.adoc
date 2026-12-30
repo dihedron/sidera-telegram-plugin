@@ -1,0 +1,6 @@
+== Tests
+
+* `internal/telegram/telegram_test.go` sends every kind of notice through sidera's conformance harness, `sdktest.Channel`, to a server in the test, also with names made to break the format. It checks the message, what each answer becomes, a server that hangs or is not there, and that no error has the token. The fuzz target `FuzzMessage` checks that a message stays below the size that Telegram takes, with its formats inside it.
+* `internal/telegram/lab_test.go` (`make lab`) sends them to Telegram itself, for a person to look at, and tries a wrong token and a wrong chat. `TELEGRAM_TOKEN_FILE` is a file with the token of a bot, by its absolute path, and `TELEGRAM_CHAT` the number of a chat.
+
+`make test` runs the first with coverage, `make fuzz` the fuzz target.

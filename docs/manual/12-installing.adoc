@@ -1,0 +1,50 @@
+== Installing
+
+=== Checking a release
+
+Download the package or the archive for your platform with `checksums.txt` and `checksums.txt.asc`. The plugin's releases are signed with a key of its own, not with sidera's:
+
+[source,bash]
+----
+repo=https://raw.githubusercontent.com/dihedron/sidera-telegram-plugin/main
+curl -fsSLO $repo/packaging/signing-key.asc
+gpg --import signing-key.asc
+gpg --verify checksums.txt.asc checksums.txt
+sha256sum --check --ignore-missing checksums.txt
+----
+
+`gpg` says "Good signature from sidera-telegram-plugin packaging", and `sha256sum` says `OK` for each file you downloaded. Compare the fingerprint that `gpg` prints with the one the author publishes outside the repository.
+
+=== Installing on the workers
+
+Install the package on each worker, next to sidera's own package:
+
+[source,bash]
+----
+sudo apt install ./sidera-telegram-plugin_VERSION_linux_amd64.deb                  # Debian, Ubuntu
+sudo dnf install ./sidera-telegram-plugin_VERSION_linux_amd64.rpm                  # RHEL and its kin
+sudo apk add --allow-untrusted ./sidera-telegram-plugin_VERSION_linux_amd64.apk    # Alpine
+sha256sum /usr/lib/sidera/plugins/telegram/VERSION/linux_amd64/sidera-telegram        # for the configuration
+----
+
+VERSION is the release's, such as {revnumber}, without a `v`. The package alone changes nothing: a worker uses the plugin once its configuration names it, with this hash (<<The configuration>>). The `.apk` is not signed for `apk`: `--allow-untrusted` is safe once `checksums.txt` has checked it.
+
+Without the package, take the binary out of the archive and install it as the user of the worker, with `sidera plugin install telegram@VERSION ./sidera-telegram` in any directory with a `sidera.lock`.
+
+The binary answers `sidera-telegram version` (with `-v` for the build and licence, `-u` to ask GitHub for a newer release); run any other way, it waits for sidera to start it.
+
+=== Upgrading
+
+Install the new package on each worker, change the version and the hash in the configuration, and restart the worker. Read the "Before upgrading" notes of the README first.
+
+=== Building from source
+
+Building needs Go (the version in `go.mod`), GoReleaser v2 and golangci-lint v2:
+
+[source,bash]
+----
+make          # lint, then build for this platform into dist/
+make test     # the tests, with coverage and the race detector
+make docs     # this manual, into build/docs/
+make help     # every target
+----

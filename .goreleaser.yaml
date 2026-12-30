@@ -1,0 +1,182 @@
+# GoReleaser configuration; see https://goreleaser.com
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+# vim: set ts=2 sw=2 tw=0 fo=cnqoj
+
+version: 2
+
+project_name: sidera-telegram-plugin
+
+env:
+  - CGO_ENABLED=0
+
+before:
+  hooks:
+    - go mod download
+    - go mod tidy
+    # the icon and the details of the Windows binaries
+    - sh packaging/winres.sh {{ .Version }}
+
+builds:
+  - id: sidera-telegram
+    binary: sidera-telegram
+    main: ./cmd/sidera-telegram
+    # a plugin runs where sidera runs: on the controller
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    tags:
+      - osusergo
+      - netgo
+      - static_build
+      - forceposix # go-flags: "--name" options on Windows too, as documented
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.Name={{.Env._GO_MK_VARS_NAME}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.Description={{.Env._GO_MK_VARS_DESCRIPTION}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.Copyright={{.Env._GO_MK_VARS_COPYRIGHT}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.License={{.Env._GO_MK_VARS_LICENSE}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.LicenseURL={{.Env._GO_MK_VARS_LICENSE_URL}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.Version={{.Version}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.VersionMajor={{.Major}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.VersionMinor={{.Minor}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.VersionPatch={{.Patch}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.Vendor={{.Env._GO_MK_VARS_VENDOR}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.Maintainer={{.Env._GO_MK_VARS_MAINTAINER}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.DotEnvVarName={{.Env._GO_MK_VARS_DOTENV_VAR_NAME}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.BuildTime={{.Now}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.GitTag={{.Tag}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.GitCommit={{.Commit}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.GitTime={{.CommitDate}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.GitTreeState={{.GitTreeState}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.GitBranch={{.Branch}}'
+      - -X '{{.Env._GO_MK_VARS_METADATA_PACKAGE}}.GoReleaserVersion={{.Env._GORELEASER_VERSION}}'
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+# A package puts the binary where a worker of "sidera serve" looks for it; the
+# configuration of the worker still pins it. No scripts: installing it runs nothing.
+nfpms:
+  - id: sidera-telegram
+    package_name: sidera-telegram-plugin
+    homepage: "https://github.com/dihedron/sidera-telegram-plugin"
+    maintainer: "Andrea Funtò <dihedron.dev@gmail.com>"
+    description: |
+      The Telegram plugin of sidera: a channel for the notices of
+      "sidera serve". A worker uses it once its configuration names it.
+    vendor: "Andrea Funtò"
+    license: "AGPL-3.0-only"
+    formats:
+      - rpm
+      - deb
+      - apk
+    ids:
+      - sidera-telegram
+    # the archive's binary, and a link with the name that sidera looks for
+    bindir: "/usr/lib/sidera/plugins/telegram/{{ .Version }}/linux_{{ .Arch }}"
+    contents:
+      - src: sidera-telegram
+        dst: "/usr/lib/sidera/plugins/telegram/{{ .Version }}/linux_{{ .Arch }}/sidera-plugin-telegram"
+        type: symlink
+      - src: ./LICENSE
+        dst: /usr/share/doc/sidera-telegram-plugin/LICENSE
+        file_info:
+          mode: 0644
+      - src: ./README.md
+        dst: /usr/share/doc/sidera-telegram-plugin/README.md
+        file_info:
+          mode: 0644
+    # the first sidera with plugins that bring channels; the packages of
+    # sidera have epoch 1, which apk does not know
+    overrides:
+      deb:
+        dependencies:
+          - "sidera (>= 1:0.25.0)"
+      rpm:
+        dependencies:
+          - "sidera >= 1:0.25.0"
+      apk:
+        dependencies:
+          - "sidera>=0.25.0"
+    section: default
+    priority: "optional"
+    release: "1"
+    rpm:
+      signature:
+        key_file: '{{ if index .Env "GPG_KEY_FILE" }}{{ .Env.GPG_KEY_FILE }}{{ end }}'
+    deb:
+      signature:
+        key_file: '{{ if index .Env "GPG_KEY_FILE" }}{{ .Env.GPG_KEY_FILE }}{{ end }}'
+        type: origin
+
+archives:
+  - id: sidera-telegram
+    formats:
+      - tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Version }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+    files:
+      - LICENSE
+      - README.md
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+
+source:
+  enabled: true
+  name_template: "{{ .ProjectName }}_{{ .Version }}_source"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+sboms:
+  - cmd: syft
+    documents:
+      - "${artifact}.spdx.json"
+    args: ["$artifact", "--output", "cyclonedx-json=$document", "-vvv"]
+    artifacts: archive
+    disable: false
+
+checksum:
+  name_template: checksums.txt
+  extra_files:
+    - glob: ./build/docs/*.pdf
+
+# the checksums file covers every archive, package, SBOM and manual: its detached signature,
+# made with the packaging key whose fingerprint is in GPG_FINGERPRINT, vouches
+# for all of them. make snapshot skips it when GPG_FINGERPRINT is unset; make
+# release requires it.
+signs:
+  - id: checksums
+    artifacts: checksum
+    signature: "${artifact}.asc"
+    args:
+      - --batch
+      - --yes
+      - --local-user
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - --armor
+      - --output
+      - "${signature}"
+      - --detach-sign
+      - "${artifact}"
+
+release:
+  extra_files:
+    - glob: ./build/docs/*.pdf
+  footer: |
+    ---
+    Released by [GoReleaser](https://github.com/goreleaser/goreleaser).

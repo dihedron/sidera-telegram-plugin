@@ -1,0 +1,28 @@
+== What the plugin is
+
+sidera-telegram-plugin brings the kind of channel `telegram` to `sidera serve`: the notices that a voyage failed, was interrupted, waits for an answer or works again arrive in a chat, a group or a channel of Telegram, with a link to the page.
+
+The plugin sends, and sidera does the rest: who hears of what, how often, and trying again when Telegram cannot be reached. The rules are made in the pages of `sidera serve`. The plugin has no operations, and courses do not use it.
+
+A message has names, times and a link. It has no error of a run, no question, no parameter and no host, as people may read a group who may not see the run.
+
+The messages pass through the servers of Telegram, which can read them: chats with bots are not encrypted from end to end. If the names of your voyages and people must not leave your network, use another channel.
+
+=== What it needs
+
+* `sidera serve`, 0.25.0 or later.
+* A bot of Telegram, and a chat that it may write to (<<The bot>>).
+* Workers that can reach `api.telegram.org` over HTTPS directly. A proxy of the environment is not used: sidera starts plugins with an empty one.
+
+The plugin runs where a worker runs. There are binaries for Linux, macOS and Windows, on amd64 and arm64.
+
+=== What a release holds
+
+Each release, on https://github.com/dihedron/sidera-telegram-plugin/releases[GitHub], holds:
+
+* an archive for each platform, `sidera-telegram-plugin_VERSION_OS_ARCH.tar.gz` (`.zip` for Windows), with the binary `sidera-telegram`, the licence and the README;
+* a package for Linux, `sidera-telegram-plugin_VERSION_linux_ARCH.deb`, `.rpm` and `.apk`, for amd64 and arm64, with the same binary;
+* the source archive, `sidera-telegram-plugin_VERSION_source.tar.gz`;
+* a software bill of materials for each archive;
+* this manual, `sidera-telegram-plugin-manual-VERSION.pdf`;
+* `checksums.txt`, the SHA-256 of every file above, and `checksums.txt.asc`, its signature.

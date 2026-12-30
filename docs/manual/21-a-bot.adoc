@@ -1,0 +1,43 @@
+== The bot
+
+. In Telegram, write `/newbot` to `@BotFather`, and answer its questions. It gives the token of the bot.
+. Put the token into a file that only you can read:
++
+[source,bash]
+----
+umask 077; cat > token      # paste the token, then Enter and Ctrl-D
+----
+. Make the chat. For one person, open the bot and press *Start*: a bot cannot write first. For several, add the bot to a group, or to a channel as an administrator who may post.
+. Write something there, in a group something that starts with `/`, and ask for the number of the chat:
++
+[source,bash]
+----
+curl -s "https://api.telegram.org/bot$(cat token)/getUpdates" | grep -o '"chat":{"id":-\?[0-9]*' | sort -u
+----
+
+The numbers of groups and channels are negative. In a group with topics, the same answer has the number of a topic as `message_thread_id`.
+
+The token is a secret: whoever has it is the bot, can write to its chats and read what people write to it. If it got out, write `/revoke` to `@BotFather` and put the new one in place. Use the bot for nothing else.
+
+== The configuration
+
+Put the token into a file that only the worker reads, and name the plugin and the channel in the configuration of each worker:
+
+[source,yaml]
+----
+channels:
+  - name: ops-telegram
+    kind: telegram
+    plugin: telegram 0.1.0
+    settings:
+      token: file:/etc/sidera/worker/telegram
+      chat: -1001234567890
+plugins:
+  - {name: telegram, version: 0.1.0, sha256: 5f2c...}
+----
+
+Restart the worker. It starts the plugin with itself, and does not start if the plugin is missing or has another hash. For several chats, make a channel of the configuration for each; they can share the bot.
+
+An administrator then makes a rule for `ops-telegram` on the page of a voyage or a project, and tries it with the button *Send a test*. sidera's manual says which events there are and how often a place hears of one.
+
+Messages that a voyage works again, succeeded or would change something make no sound on the phone.

@@ -1,0 +1,5 @@
+== Reference
+
+The settings of a channel of the kind `telegram`, as the plugin's manifest gives them to sidera. A value for a secret is a reference, `env:` or `file:`, never the secret itself.
+
+include::generated/settings.adoc[]

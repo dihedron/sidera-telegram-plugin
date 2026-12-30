@@ -1,0 +1,44 @@
+= The sidera-telegram-plugin Manual
+sidera
+:doctype: book
+:lang: en
+:toc:
+:toclevels: 1
+:sectnums:
+:imagesdir: common/artwork
+:title-page:
+:title-logo-image: image:logo.png[width=150pt]
+:description: sidera-telegram-plugin sends the notices of sidera serve to Telegram
+
+[preface]
+== About this manual
+
+It describes sidera-telegram-plugin version {revnumber}, built on {revdate}.
+
+sidera-telegram-plugin brings Telegram to sidera, the agentless automation engine: https://github.com/dihedron/sidera-telegram-plugin[]. `sidera serve` tells people through it when a voyage fails or waits for an answer. Copyright © 2026 Andrea Funtò; the plugin is licensed under the GNU Affero General Public License, version 3 only. Cardo, the face of this manual, is under the SIL Open Font License 1.1. The manual is set by aldvs, in the `sidera` theme.
+
+The manual has three parts. Setup says what a release holds, and how to check and install it. Operation says how to make a bot and configure the channel, how sending fails, and holds the reference of the settings. Architecture and design says how the plugin is built, for whoever reads its code, and holds its threat model. sidera's own manual covers the server, the events and the rules.
+
+= Setup
+
+include::manual/11-what-it-is.adoc[]
+
+include::manual/12-installing.adoc[]
+
+= Operation
+
+include::manual/21-a-bot.adoc[]
+
+include::manual/22-errors-and-limits.adoc[]
+
+include::manual/23-reference.adoc[]
+
+= Architecture and design
+
+include::manual/31-the-code.adoc[]
+
+include::manual/32-decisions.adoc[]
+
+include::manual/33-threat-model.adoc[]
+
+include::manual/34-tests.adoc[]

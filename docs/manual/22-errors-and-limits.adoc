@@ -1,0 +1,28 @@
+== Errors and limits
+
+The page Notices of `sidera serve` says that a message could not be sent, and the log of the worker says why, with the words of Telegram. sidera tries again for a day, whatever the error is.
+
+[cols="1,3"]
+|===
+| Kind | What happened, and what to do
+
+| `permission`
+| The token is wrong or was replaced (401, 404), or the bot may not write to the chat (403): it was removed from the group, a person blocked it or never pressed *Start*, or it is no administrator of the channel.
+
+| `not_found`
+| There is no chat with this number, or the bot is not in it.
+
+| `unavailable`
+| Telegram cannot be reached, is overloaded, or gets too many messages: a group takes 20 a minute.
+
+| `invalid_argument`
+| The setting `token` is not one, or Telegram refuses the message. A group that became a supergroup has another number, which the log gives.
+|===
+
+=== Limits
+
+* The bot only sends. Nobody can answer or resume a run by writing to it.
+* A notice that is sent twice, as a worker stopped before it could note the first time, is there twice.
+* A message says what happened then. It is not changed when somebody answers or resumes the run.
+* Telegram makes a link of the address of the page only if its host has a name that it knows as one, such as `sidera.example.org`. Another one can still be copied.
+* No proxy, no server of the Bot API of your own, and no authority of certificates besides those of the system.

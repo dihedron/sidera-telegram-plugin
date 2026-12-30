@@ -1,0 +1,7 @@
+== Decisions
+
+* **A block of code for what people named.** Telegram finds addresses and `@names` in any other text by itself, also without a format: a voyage named `@somebody` would call them.
+* **Entities, and not Markdown or HTML.** The text is sent as it is, and the formats beside it, so there is nothing to escape.
+* **No preview.** Telegram would open the address of the page from its own servers.
+* **The number of the chat only**, and not the name of a public channel, where anybody could read the notices.
+* **It sends and never reads.** Answers from a chat would need to know who somebody is in sidera.

@@ -1,0 +1,7 @@
+== The code
+
+* `cmd/sidera-telegram` is the binary: started by sidera, it serves the plugin protocol through sidera's SDK; started by a person, it answers `version`.
+* `internal/telegram/plugin.go` makes the plugin: its name and its kind of channel.
+* `internal/telegram/message.go` makes the message of a notice.
+* `internal/telegram/send.go` holds the settings, checks the token, posts the message and reads the answer.
+* `internal/command` holds the command line, and `pkg/metadata` the build's version, set at link time.

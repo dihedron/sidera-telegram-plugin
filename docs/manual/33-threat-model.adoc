@@ -1,0 +1,30 @@
+== Threat model
+
+[cols="2,3"]
+|===
+| Threat | Answer
+
+| The token leaks, and somebody else is the bot
+| It is a secret setting, given as `env:` or `file:`, and masked by sidera. It is a part of the address, which no error of the plugin has. The tests check that.
+
+| The name of a voyage or a person makes a link in the message, or calls people
+| It is in a block of code, where Telegram looks for neither.
+
+| Telegram reads the messages
+| Not prevented: a chat with a bot is not encrypted from end to end. The plugin gets names, times and a link, and nothing else.
+
+| Telegram opens the page of a run
+| Previews are off, and the page wants a sign-in.
+
+| Somebody controls sidera through the bot
+| The plugin does not read what people write to it.
+
+| A redirect takes the token elsewhere
+| None is followed, and the address is fixed.
+
+| A server that never answers holds the worker
+| Sending ends after ten seconds, apart from the runs.
+
+| Another program takes the place of the plugin
+| The configuration of the worker pins its SHA-256.
+|===
